@@ -9,11 +9,11 @@
 <meta property="og:url" content="https://vyasmanisha2911-glitch.github.io/manishaanddarshilprewedding/">
 <meta property="og:title" content="The Beginning of Forever · Manisha &amp; Darshil">
 <meta property="og:description" content="Lalita &amp; Kamal Vyas invite you · Celebrate the beginning of forever · Fri 8 Jan 2027, 8 PM onwards · Sorena, Bandra, Mumbai. Tap to RSVP.">
-<meta property="og:image" content="https://vyasmanisha2911-glitch.github.io/manishaanddarshilprewedding/og.jpg?v=6">
+<meta property="og:image" content="https://vyasmanisha2911-glitch.github.io/manishaanddarshilprewedding/og.jpg?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://vyasmanisha2911-glitch.github.io/manishaanddarshilprewedding/og.jpg?v=6">
+<meta name="twitter:image" content="https://vyasmanisha2911-glitch.github.io/manishaanddarshilprewedding/og.jpg?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
@@ -87,12 +87,19 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 32px}
 .page2 .card{width:min(560px,100%)}
 .page2 h2{margin-bottom:24px;font-size:42px}
 html{scroll-behavior:smooth}
+.count{margin:34px auto 0;text-align:center;width:min(560px,100%)}
+.count h3{font:400 30px/1.1 "Pinyon Script",cursive;color:var(--gold);margin:0 0 14px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd div{border:1px solid var(--line);background:var(--panel);padding:14px 6px}
+.cd b{display:block;font-size:clamp(30px,7vw,44px);font-weight:500;color:var(--gold2);line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.page2{flex-direction:column}
 </style>
 </head>
 <body>
 <main>
 <section class="page1">
-  <figure class="poster" style="margin:0"><img src="poster.jpg?v=6" alt="Lalita and Kamal Vyas would love for you to join us in celebrating the Beginning of Forever for Manisha and Darshil. 8th January 2027, 8 PM onwards. Sorena, 11th Floor, Mansionz One, Linking Road, Bandra West, Mumbai 400050. Dress code: glam and ready to dance."></figure>
+  <figure class="poster" style="margin:0"><img src="poster.jpg?v=8" alt="Lalita and Kamal Vyas would love for you to join in celebrating the Beginning of Forever for Manisha and Darshil. 8th January 2027, 8 PM onwards. Sorena, 11th Floor, Mansionz One, Linking Road, Bandra West, Mumbai 400050. No gifts or bouquets, please. Your blessings are the greatest gift."></figure>
   <a class="dir" href="https://www.google.com/maps/search/?api=1&amp;query=Sorena%2C+11th+Floor%2C+Mansionz+One%2C+Linking+Road%2C+Bandra+West%2C+Mumbai+400050" target="_blank" rel="noopener">&#9906; Get directions</a>
   <a class="next" href="#rsvp">RSVP <span aria-hidden="true">&#8964;</span></a>
 </section>
@@ -129,6 +136,15 @@ html{scroll-behavior:smooth}
     </div>
 
   </div>
+  <div class="count" aria-live="off">
+    <h3>Counting down to Forever</h3>
+    <div class="cd" id="cd">
+      <div><b id="cdD">--</b><span>Days</span></div>
+      <div><b id="cdH">--</b><span>Hours</span></div>
+      <div><b id="cdM">--</b><span>Minutes</span></div>
+      <div><b id="cdS">--</b><span>Seconds</span></div>
+    </div>
+  </div>
 </section>
 </main>
 <footer>With love, Lalita &amp; Kamal Vyas</footer>
@@ -147,7 +163,7 @@ f.addEventListener('submit',async e=>{
   if(!att){msg.textContent='Please choose an option.';return}
   btn.disabled=true;msg.textContent='Sending…';
   try{
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,response:att,plusName:att==='plus'?pn:''})});
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({event:'prewedding',name,response:att,plusName:att==='plus'?pn:''})});
     msg.textContent='';
     $('thBig').textContent=att==='no'?'We will miss you':'See you on the dance floor!';
     $('thLine').textContent=att==='no'?('Thank you for letting us know, '+name+'.'):('RSVP received for '+name+(att==='plus'?(' + '+(pn||'guest')):'')+'.');
@@ -157,6 +173,15 @@ f.addEventListener('submit',async e=>{
   finally{btn.disabled=false}
 });
 $('again').addEventListener('click',()=>{$('thanks').classList.add('hide');$('formBox').classList.remove('hide');$('name').focus()});
+}
+
+{
+const T=new Date('2027-01-08T20:00:00+05:30').getTime();
+const el=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{let ms=Math.max(0,T-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);ms-=m*6e4;const s=Math.floor(ms/1e3);
+el('cdD').textContent=d;el('cdH').textContent=pad(h);el('cdM').textContent=pad(m);el('cdS').textContent=pad(s);};
+tick();setInterval(tick,1000);
 }
 </script>
 </body>
